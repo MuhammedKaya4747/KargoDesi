@@ -8,6 +8,7 @@ BLI 1117 Programlama Temelleri dersi ekip projesi. C# ile yazılmış bir konsol
 - Desiyi hesaplar, paketi Küçük / Orta / Büyük olarak sınıflandırır
 - Kargoları listeler, takip no veya alıcı adına göre arar
 - Kargoları ücrete göre sıralar
+- Toplam ciroyu gösterir
 
 Veriler dizilerde tutulur, program kapanınca silinir.
 
