@@ -43,6 +43,7 @@ namespace KargoDesi
                     case "3": KargoAra(); break;
                     case "4": UcreteGoreSirala(); break;
                     case "5": ToplamCiroYazdir(); break;
+                    case "6": SinifaGoreFiltrele(); break;
                     case "0": Console.WriteLine("Program kapatılıyor..."); break;
                     default: Console.WriteLine("Geçersiz seçim, tekrar deneyin."); break;
                 }
@@ -58,6 +59,7 @@ namespace KargoDesi
                 "3 - Kargo ara",
                 "4 - Ücrete göre sırala",
                 "5 - Toplam ciro",
+                "6 - Sınıfa göre filtrele",
                 "0 - Çıkış"
             };
 
@@ -186,6 +188,27 @@ namespace KargoDesi
 
             Console.WriteLine("Kargo sayısı: " + kargoSayisi);
             Console.WriteLine("Toplam ciro : " + toplam.ToString("N2") + " TL");
+        }
+
+        static void SinifaGoreFiltrele()
+        {
+            string sinif = MetinOku("Sınıf (Küçük/Orta/Büyük): ");
+            int bulunan = 0;
+
+            for (int i = 0; i < kargoSayisi; i++)
+            {
+                if (PaketSinifiBul(desiler[i]).Equals(sinif, StringComparison.CurrentCultureIgnoreCase))
+                {
+                    if (bulunan == 0)
+                    {
+                        BaslikYazdir();
+                    }
+                    KargoYazdir(i);
+                    bulunan++;
+                }
+            }
+
+            Console.WriteLine(bulunan == 0 ? "Bu sınıfta kargo yok." : bulunan + " kargo bulundu.");
         }
 
         // ---------- HESAPLAMA METOTLARI ----------
