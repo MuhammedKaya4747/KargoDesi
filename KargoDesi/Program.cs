@@ -42,6 +42,7 @@ namespace KargoDesi
                     case "2": KargolariListele(); break;
                     case "3": KargoAra(); break;
                     case "4": UcreteGoreSirala(); break;
+                    case "5": ToplamCiroYazdir(); break;
                     case "0": Console.WriteLine("Program kapatılıyor..."); break;
                     default: Console.WriteLine("Geçersiz seçim, tekrar deneyin."); break;
                 }
@@ -56,6 +57,7 @@ namespace KargoDesi
                 "2 - Kargoları listele",
                 "3 - Kargo ara",
                 "4 - Ücrete göre sırala",
+                "5 - Toplam ciro",
                 "0 - Çıkış"
             };
 
@@ -172,6 +174,18 @@ namespace KargoDesi
             {
                 KargoYazdir(indeks);
             }
+        }
+
+        static void ToplamCiroYazdir()
+        {
+            double toplam = 0;
+            for (int i = 0; i < kargoSayisi; i++)
+            {
+                toplam += ucretler[i];
+            }
+
+            Console.WriteLine("Kargo sayısı: " + kargoSayisi);
+            Console.WriteLine("Toplam ciro : " + toplam.ToString("N2") + " TL");
         }
 
         // ---------- HESAPLAMA METOTLARI ----------
