@@ -9,8 +9,8 @@ BLI 1117 Programlama Temelleri dersi ekip projesi. C# ile yazılmış bir konsol
 - Kargoları listeler, takip no veya alıcı adına göre arar
 - Kargoları ücrete göre sıralar
 - Toplam ciroyu gösterir
- - Kargoları paket sınıfına göre filtreler
-   - En pahalı kargoyu gösterir
+- Kargoları paket sınıfına göre filtreler
+- En pahalı kargoyu gösterir
 
 Veriler dizilerde tutulur, program kapanınca silinir.
 
