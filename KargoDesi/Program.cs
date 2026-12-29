@@ -44,6 +44,7 @@ namespace KargoDesi
                     case "4": UcreteGoreSirala(); break;
                     case "5": ToplamCiroYazdir(); break;
                     case "6": SinifaGoreFiltrele(); break;
+                    case "7": EnPahaliKargoyuYazdir(); break;
                     case "0": Console.WriteLine("Program kapatılıyor..."); break;
                     default: Console.WriteLine("Geçersiz seçim, tekrar deneyin."); break;
                 }
@@ -60,6 +61,7 @@ namespace KargoDesi
                 "4 - Ücrete göre sırala",
                 "5 - Toplam ciro",
                 "6 - Sınıfa göre filtrele",
+                "7 - En pahalı kargo",
                 "0 - Çıkış"
             };
 
@@ -209,6 +211,27 @@ namespace KargoDesi
             }
 
             Console.WriteLine(bulunan == 0 ? "Bu sınıfta kargo yok." : bulunan + " kargo bulundu.");
+        }
+
+        static void EnPahaliKargoyuYazdir()
+        {
+            if (kargoSayisi == 0)
+            {
+                Console.WriteLine("Kayıtlı kargo yok.");
+                return;
+            }
+
+            int enPahali = 0;
+            for (int i = 1; i < kargoSayisi; i++)
+            {
+                if (ucretler[i] > ucretler[enPahali])
+                {
+                    enPahali = i;
+                }
+            }
+
+            BaslikYazdir();
+            KargoYazdir(enPahali);
         }
 
         // ---------- HESAPLAMA METOTLARI ----------
